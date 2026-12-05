@@ -1,6 +1,6 @@
 ﻿namespace Gym.Management_System.Entities
 {
-    public class MemberShip
+    public class MemberShip : BaseEntity
     {
         public DateTime StartDate {  get; set; }
         public DateTime EndDate { get; set; }
