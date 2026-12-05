@@ -7,5 +7,7 @@
         public string Description { get; set; } = default!;
         public int DurationDays {  get; set; }
         public bool IsActive { get; set; }
+
+        public ICollection<MemberShip> PlanSubscriptions { get; set; } = new HashSet<MemberShip>();
     }
 }
