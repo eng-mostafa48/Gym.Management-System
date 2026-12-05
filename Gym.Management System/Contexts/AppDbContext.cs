@@ -13,7 +13,7 @@ namespace Gym.Management_System.Contexts
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppContext).Assembly);
+            modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
         }
         public DbSet<Member> Members { get; set; }
         public DbSet<Plan> Plans { get; set; }
