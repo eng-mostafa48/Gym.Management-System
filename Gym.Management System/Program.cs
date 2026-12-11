@@ -1,3 +1,7 @@
+using Gym.Management_System.Contexts;
+using Gym.Management_System.Repositories;
+using Microsoft.EntityFrameworkCore;
+
 namespace Gym.Management_System
 {
     public class Program
@@ -8,7 +12,12 @@ namespace Gym.Management_System
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddScoped<IPlanRepo, PlanRepo>();
 
+            builder.Services.AddDbContext<AppDbContext>(cop =>
+            {
+                cop.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+            });
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.

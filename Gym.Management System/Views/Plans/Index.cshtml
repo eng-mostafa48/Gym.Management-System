@@ -21,7 +21,7 @@
 
                         @foreach(var plan in Model)
                         {
-                            <div class="card-r plan-card" @(plan.IsActive? "" : "inactive")>
+                            <div class="card-r plan-card @(plan.IsActive ? "" : "inactive")">
                                 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
                                     <h2 class="plan-name">@plan.Name</h2>
                                     @if(plan.IsActive)
@@ -30,7 +30,7 @@
                                     }
                                     else
                                     {
-                                        <span class="badge-r badge-mute">InActive</span>
+                                        <span class="badge-r badge-mute">inactive</span>
                                     }
 
                                 </div>
