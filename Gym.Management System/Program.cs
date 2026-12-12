@@ -1,5 +1,6 @@
 using Gym.Management_System.Contexts;
-using Gym.Management_System.Repositories;
+using Gym.Management_System.Repositories.Memberships;
+using Gym.Management_System.Repositories.Plans;
 using Microsoft.EntityFrameworkCore;
 
 namespace Gym.Management_System
@@ -13,6 +14,7 @@ namespace Gym.Management_System
             // Add services to the container.
             builder.Services.AddControllersWithViews();
             builder.Services.AddScoped<IPlanRepo, PlanRepo>();
+            builder.Services.AddScoped<IMembershipRepo, MembershipRepo>();
 
             builder.Services.AddDbContext<AppDbContext>(cop =>
             {

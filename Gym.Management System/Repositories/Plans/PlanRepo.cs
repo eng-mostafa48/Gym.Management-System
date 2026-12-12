@@ -2,7 +2,7 @@
 using Gym.Management_System.Entities;
 using Microsoft.EntityFrameworkCore;
 
-namespace Gym.Management_System.Repositories
+namespace Gym.Management_System.Repositories.Plans
 {
     public class PlanRepo : IPlanRepo
     {
@@ -11,6 +11,12 @@ namespace Gym.Management_System.Repositories
         {
             _db = db;
         }
+
+        public async Task<Plan?> GetPlanByIdAsync(int PlanId, CancellationToken ct = default)
+        {
+            return await _db.Plans.FindAsync([PlanId], ct);
+        }
+
         public async Task<IEnumerable<Plan>> GetAllPlansAsync(CancellationToken ct = default)
         => await _db.Plans.AsNoTracking().ToListAsync();
     }
