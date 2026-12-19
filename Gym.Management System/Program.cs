@@ -1,6 +1,7 @@
 using Gym.Management_System.Contexts;
 using Gym.Management_System.Repositories.Memberships;
 using Gym.Management_System.Repositories.Plans;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace Gym.Management_System
@@ -12,7 +13,10 @@ namespace Gym.Management_System
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-            builder.Services.AddControllersWithViews();
+            builder.Services.AddControllersWithViews(options =>
+            {
+                options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+            });
             builder.Services.AddScoped<IPlanRepo, PlanRepo>();
             builder.Services.AddScoped<IMembershipRepo, MembershipRepo>();
 
