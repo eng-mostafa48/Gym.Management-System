@@ -1,6 +1,26 @@
 ﻿@model IEnumerable<Plan>
 @{
     ViewData["Title"] = "Plans";
+    var hasErrorMessage = TempData["ErrorMessage"] is not null;
+    var hasSuccessMessage = TempData["SuccessMessage"] is not null;
+}
+
+
+@if(hasErrorMessage || hasSuccessMessage)
+{
+  
+        <div class="toasts" role="status" aria-live="polite">
+            @if(hasSuccessMessage)
+             {
+                 <div class="toast-r"> <i class="bi bi-check-circle-fill"></i> <span>@TempData["SuccessMessage"]</span><button type="button"></button></div>
+             }
+
+             @if (hasErrorMessage)
+             {
+                 <div class="toast-r error"> <i class="bi bi-exclamation-circle-fill"></i> <span>@TempData["ErrorMessage"]</span><button type="button"></button></div>
+             }
+
+        </div>
 }
 
    <div class="page-head">
@@ -8,12 +28,14 @@
                         <h1 class="page-title">Plans</h1>
                         <p class="page-sub">What members can subscribe to</p>
                     </div>
-                </div>
+   </div>
+
 
    <div class="callout" style="margin-bottom:22px">
                     <i class="bi bi-shield-check"></i>
                     <div>A plan with <strong>active or upcoming memberships</strong> is locked: it can't be edited or deactivated until those memberships end. Inactive plans can't be sold or edited.</div>
                 </div>
+
 
    @if(Model.Any())
                 {
