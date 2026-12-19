@@ -2,6 +2,7 @@
 using Gym.Management_System.Entities;
 using Gym.Management_System.Repositories.Memberships;
 using Gym.Management_System.Repositories.Plans;
+using Gym.Management_System.ViewModels.PlanViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Threading.Tasks;
@@ -21,7 +22,17 @@ namespace Gym.Management_System.Controllers
         public async Task<IActionResult> Index()
         {
             var Plans = await _Plans.GetAllPlansAsync();
-            return View(Plans);
+            var PlansViewModel = Plans.Select(p => new PlanViewModel()
+            {
+                Id = p.Id,
+                Name = p.Name,
+                Description = p.Description,
+                DurationDays = p.DurationDays,
+                Price = p.Price,
+                IsActive = p.IsActive
+            });
+
+            return View(PlansViewModel);
         }
 
         [HttpGet]
@@ -53,12 +64,20 @@ namespace Gym.Management_System.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
-            return View(plan);
+            var PlanViewModel = new updatePlanViewModel()
+            {
+                Name = plan.Name,
+                Description = plan.Description,
+                Price = plan.Price,
+                DurationDays = plan.DurationDays
+            };
+
+            return View(PlanViewModel);
 
         }
 
         [HttpPost]
-        public async Task<IActionResult> Edit(int id, Plan updatedPlan, CancellationToken ct)
+        public async Task<IActionResult> Edit(int id, updatePlanViewModel updatedPlan, CancellationToken ct)
         {
             if(!ModelState.IsValid)
                 return View(updatedPlan);
