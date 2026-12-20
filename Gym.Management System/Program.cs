@@ -1,6 +1,8 @@
 using Gym.Management_System.Contexts;
 using Gym.Management_System.Repositories.Memberships;
 using Gym.Management_System.Repositories.Plans;
+using Gym.Management_System.Services.Classes;
+using Gym.Management_System.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -19,6 +21,7 @@ namespace Gym.Management_System
             });
             builder.Services.AddScoped<IPlanRepo, PlanRepo>();
             builder.Services.AddScoped<IMembershipRepo, MembershipRepo>();
+            builder.Services.AddScoped<IPlanService, PlanService>();
 
             builder.Services.AddDbContext<AppDbContext>(cop =>
             {
