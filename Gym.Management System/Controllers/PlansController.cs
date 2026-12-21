@@ -64,6 +64,19 @@ namespace Gym.Management_System.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [HttpPost]
+        public async Task<IActionResult> ToggleStatus(int id, CancellationToken ct)
+        {
+            var IsToggled = await _plansService.ToggleStatusAsync(id, ct);
+
+            if (IsToggled)
+                TempData["SuccessMessage"] = "Plan Status Edited.";
+            else
+                TempData["ErrorMessage"] = "Plan Status Can not be Edited.";
+
+            return RedirectToAction(nameof(Index));
+        }
+
     }
 
     

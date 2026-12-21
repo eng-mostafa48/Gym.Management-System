@@ -9,5 +9,6 @@ namespace Gym.Management_System.Services.Interfaces
         Task<updatePlanViewModel?> GetPlanToUpdateAsync(int Id, CancellationToken ct = default);
 
         Task<bool> UpdatePlanAsync(int Id, updatePlanViewModel updatedPlan, CancellationToken ct = default);
+        Task<bool> ToggleStatusAsync(int id, CancellationToken ct = default);
     }
 }
