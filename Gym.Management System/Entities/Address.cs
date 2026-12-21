@@ -8,7 +8,7 @@
 
         public override string ToString()
         {
-            return $"{BuildingNumber} - {City} - {Street}";
+            return $"{BuildingNumber} - {Street} - {City}";
         }
     }
 }

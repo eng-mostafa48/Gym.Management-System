@@ -61,7 +61,7 @@ namespace Gym.Management_System.Services.Classes
 
         private async Task<bool> HasActiveMembership(int Id, CancellationToken ct)
         {
-            return await _membershipRepo.AnyAsync(m => m.Id == Id && m.EndDate > DateTime.UtcNow, ct = default);
+            return await _membershipRepo.AnyAsync(m => m.PlanId == Id && m.EndDate > DateTime.UtcNow, ct = default);
         }
 
         public async Task<bool> UpdatePlanAsync(int Id, updatePlanViewModel updatedPlan , CancellationToken ct = default)
