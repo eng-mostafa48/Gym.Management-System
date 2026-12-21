@@ -9,5 +9,7 @@
         public int PlanId {  get; set; }
         public Member Member { get; set; } = default!;
         public int MemberId { get; set; }
+
+        public string Status => StartDate > DateTime.UtcNow ? "Upcoming" : EndDate > DateTime.UtcNow? "Active" : "Expired";
     }
 }

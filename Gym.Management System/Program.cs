@@ -1,4 +1,5 @@
 using Gym.Management_System.Contexts;
+using Gym.Management_System.Repositories.Members;
 using Gym.Management_System.Repositories.Memberships;
 using Gym.Management_System.Repositories.Plans;
 using Gym.Management_System.Services.Classes;
@@ -22,6 +23,9 @@ namespace Gym.Management_System
             builder.Services.AddScoped<IPlanRepo, PlanRepo>();
             builder.Services.AddScoped<IMembershipRepo, MembershipRepo>();
             builder.Services.AddScoped<IPlanService, PlanService>();
+
+            builder.Services.AddScoped<IMemberRepo, MemberRepo>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
 
             builder.Services.AddDbContext<AppDbContext>(cop =>
             {
