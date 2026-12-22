@@ -1,4 +1,5 @@
-﻿using Gym.Management_System.Entities;
+﻿using AutoMapper;
+using Gym.Management_System.Entities;
 using Gym.Management_System.Repositories.Memberships;
 using Gym.Management_System.Repositories.Plans;
 using Gym.Management_System.Services.Interfaces;
@@ -12,10 +13,12 @@ namespace Gym.Management_System.Services.Classes
     {
         private readonly IMembershipRepo _membershipRepo;
         private readonly IPlanRepo _PlanRepo;
-        public PlanService(IPlanRepo planRepo, IMembershipRepo membershipRepo)
+        private readonly IMapper _mapper;
+        public PlanService(IPlanRepo planRepo, IMembershipRepo membershipRepo, IMapper mapper)
         {
             _PlanRepo = planRepo;
             _membershipRepo = membershipRepo;
+            _mapper = mapper;
         }
 
         
@@ -23,16 +26,8 @@ namespace Gym.Management_System.Services.Classes
         public async Task<IEnumerable<PlanViewModel>> GetAllPlansAsync(CancellationToken ct = default)
         {
             var Plans = await _PlanRepo.GetAllPlansAsync();
-            var PlansViewModel = Plans.Select(p => new PlanViewModel()
-            {
-                Id = p.Id,
-                Name = p.Name,
-                Description = p.Description,
-                DurationDays = p.DurationDays,
-                Price = p.Price,
-                IsActive = p.IsActive
-            });
-
+            var PlansViewModel = _mapper.Map<IEnumerable<PlanViewModel>>(Plans);
+          
             return PlansViewModel;
         }
 
@@ -48,13 +43,7 @@ namespace Gym.Management_System.Services.Classes
             if (hasActiveMemberships)
                 return null;
 
-            var PlanViewModel = new updatePlanViewModel()
-            {
-                Name = plan.Name,
-                Description = plan.Description,
-                Price = plan.Price,
-                DurationDays = plan.DurationDays
-            };
+            var PlanViewModel = _mapper.Map<updatePlanViewModel>(plan);
 
            return PlanViewModel;
         }

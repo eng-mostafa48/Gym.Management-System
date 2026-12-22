@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Gym.Management_System.Entities;
 using Gym.Management_System.ViewModels.MemberViewModels;
+using Gym.Management_System.ViewModels.PlanViewModels;
 
 namespace Gym.Management_System.Mapping
 {
@@ -23,6 +24,9 @@ namespace Gym.Management_System.Mapping
                .ForMember(dest => dest.MembershipStartDate, opt => opt.MapFrom(src => src.MemberSubscriptions.Select(ms => ms.StartDate).FirstOrDefault().ToShortDateString()))
                .ForMember(dest => dest.MembershipEndDate, opt => opt.MapFrom(src => src.MemberSubscriptions.Select(ms => ms.EndDate).FirstOrDefault().ToShortDateString()))
                .ForMember(dest => dest.MembershipStatus, opt => opt.MapFrom(src => src.MemberSubscriptions.Select(ms => ms.Status).FirstOrDefault()));
+
+            CreateMap<Plan, PlanViewModel>();
+            CreateMap<Plan, updatePlanViewModel>();
 
         }
     }
