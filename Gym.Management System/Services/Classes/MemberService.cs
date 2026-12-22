@@ -1,4 +1,5 @@
-﻿using Gym.Management_System.Repositories.Members;
+﻿using AutoMapper;
+using Gym.Management_System.Repositories.Members;
 using Gym.Management_System.Services.Interfaces;
 using Gym.Management_System.ViewModels.MemberViewModels;
 
@@ -7,23 +8,17 @@ namespace Gym.Management_System.Services.Classes
     public class MemberService : IMemberService
     {
         private readonly IMemberRepo _memberRepo;
+        private readonly IMapper _mapper;
 
-        public MemberService(IMemberRepo memberRepo)
+        public MemberService(IMemberRepo memberRepo, IMapper mapper)
         {
             _memberRepo = memberRepo;
+            _mapper = mapper;
         }
         public async Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken ct = default)
         {
             var Members =await _memberRepo.GetAllMembersAsync(ct);
-            var MembersViewModel = Members.Select(m =>
-            new MemberViewModel()
-            {
-                Id = m.Id,
-                Name = m.Name,
-                Email = m.Email,
-                Phone = m.Phone,
-                Gender = m.Gender.ToString()
-            });
+            var MembersViewModel = _mapper.Map<IEnumerable<MemberViewModel>>(Members);
 
             return MembersViewModel;
         }
@@ -34,20 +29,7 @@ namespace Gym.Management_System.Services.Classes
              if (Member == null) 
                 return null;
 
-            var MemberDetailsViewModel = new MemberDetailsViewModel()
-            {
-                Id = Member.Id,
-                Name = Member.Name,
-                Email = Member.Email,
-                Phone = Member.Phone,
-                Gender = Member.Gender.ToString(),
-                Address = Member.Address.ToString(),
-                DateOfBirth = Member.DOB.ToShortDateString(),
-                PlanName = Member.MemberSubscriptions.FirstOrDefault()?.Plan.Name,
-                MembershipStartDate = Member.MemberSubscriptions.FirstOrDefault()?.StartDate.ToShortDateString(),
-                MembershipEndDate = Member.MemberSubscriptions.FirstOrDefault()?.EndDate.ToShortDateString(),
-                MembershipStatus = Member.MemberSubscriptions.FirstOrDefault()?.Status
-            };
+            var MemberDetailsViewModel =_mapper.Map<MemberDetailsViewModel>(Member);
 
             return MemberDetailsViewModel;
         }

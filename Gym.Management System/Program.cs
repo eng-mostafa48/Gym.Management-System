@@ -1,4 +1,5 @@
 using Gym.Management_System.Contexts;
+using Gym.Management_System.Mapping;
 using Gym.Management_System.Repositories.Members;
 using Gym.Management_System.Repositories.Memberships;
 using Gym.Management_System.Repositories.Plans;
@@ -26,6 +27,8 @@ namespace Gym.Management_System
 
             builder.Services.AddScoped<IMemberRepo, MemberRepo>();
             builder.Services.AddScoped<IMemberService, MemberService>();
+
+            builder.Services.AddAutoMapper(opt => opt.AddProfile(new MappingProfile()));
 
             builder.Services.AddDbContext<AppDbContext>(cop =>
             {

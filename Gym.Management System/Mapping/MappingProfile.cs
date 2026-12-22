@@ -1,0 +1,29 @@
+﻿using AutoMapper;
+using Gym.Management_System.Entities;
+using Gym.Management_System.ViewModels.MemberViewModels;
+
+namespace Gym.Management_System.Mapping
+{
+    public class MappingProfile : Profile
+    {
+        public MappingProfile()
+        {
+            _Mapping();
+        }
+
+        private void _Mapping()
+        {
+            CreateMap<Member, MemberViewModel>()
+                .ForMember(dest => dest.Gender, opt => opt.MapFrom(src => src.Gender.ToString()));
+
+            CreateMap<Member, MemberDetailsViewModel>()
+               .ForMember(dest => dest.Address, opt => opt.MapFrom(src => src.Address.ToString()))
+               .ForMember(dest => dest.DateOfBirth, opt => opt.MapFrom(src => src.DOB.ToShortDateString()))
+               .ForMember(dest => dest.PlanName, opt => opt.MapFrom(src => src.MemberSubscriptions.Select(ms => ms.Plan.Name).FirstOrDefault()))
+               .ForMember(dest => dest.MembershipStartDate, opt => opt.MapFrom(src => src.MemberSubscriptions.Select(ms => ms.StartDate).FirstOrDefault().ToShortDateString()))
+               .ForMember(dest => dest.MembershipEndDate, opt => opt.MapFrom(src => src.MemberSubscriptions.Select(ms => ms.EndDate).FirstOrDefault().ToShortDateString()))
+               .ForMember(dest => dest.MembershipStatus, opt => opt.MapFrom(src => src.MemberSubscriptions.Select(ms => ms.Status).FirstOrDefault()));
+
+        }
+    }
+}
