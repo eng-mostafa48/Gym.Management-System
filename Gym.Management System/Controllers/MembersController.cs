@@ -56,5 +56,24 @@ namespace Gym.Management_System.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [HttpGet]
+        public async Task<IActionResult> Edit([FromRoute]int id, CancellationToken ct)
+        {
+            if(id <= 0)
+            {
+                TempData["ErrorMessage"] = "No Members With this Id";
+                return RedirectToAction(nameof(Index));
+            }
+
+            var member = await _memberService.GetMemberToUpdate(id , ct);
+            if(member == null)
+            {
+                TempData["ErrorMessage"] = "Member Not Found";
+                return RedirectToAction(nameof(Index));
+            }
+
+            return View(member);
+        }
+
     }
 }

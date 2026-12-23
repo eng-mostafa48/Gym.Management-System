@@ -37,6 +37,15 @@ namespace Gym.Management_System.Repositories.Members
             }
         }
 
+        public async Task<Member?> FirstOrDefaultAsync(Expression<Func<Member, bool>> expression, bool Tracked = false, CancellationToken ct = default)
+        {
+            if (Tracked)
+                return await _db.Members.FirstOrDefaultAsync(expression, ct);
+
+            return await _db.Members.AsNoTracking().FirstOrDefaultAsync(expression, ct);
+            
+        }
+
         public async Task<IEnumerable<Member>> GetAllMembersAsync(CancellationToken ct = default)
         =>  await _db.Members.ToListAsync(ct);
 

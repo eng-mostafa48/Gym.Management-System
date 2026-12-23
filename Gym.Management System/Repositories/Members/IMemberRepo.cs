@@ -12,5 +12,7 @@ namespace Gym.Management_System.Repositories.Members
         Task<bool> AnyAsync(Expression<Func<Member,bool>> predicate, CancellationToken ct = default);
 
         Task<int> CreateAsync(Member member, CancellationToken ct = default);
+
+        Task<Member?> FirstOrDefaultAsync(Expression<Func<Member, bool>> expression, bool Tracked =false, CancellationToken ct = default);
     }
 }
