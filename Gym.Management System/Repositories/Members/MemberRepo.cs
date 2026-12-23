@@ -2,6 +2,8 @@
 using Gym.Management_System.Entities;
 using Gym.Management_System.ViewModels.MemberViewModels;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Query.Internal;
+using System.Linq.Expressions;
 
 namespace Gym.Management_System.Repositories.Members
 {
@@ -14,6 +16,27 @@ namespace Gym.Management_System.Repositories.Members
         {
             _db = db;
         }
+
+        public async Task<bool> AnyAsync(Expression<Func<Member, bool>> predicate, CancellationToken ct = default)
+        {
+          return await  _db.Members.AnyAsync(predicate, ct);
+        }
+
+        public async Task<int> CreateAsync(Member member, CancellationToken ct = default)
+        {
+             _db.Members.Add(member);
+
+            try
+            {
+                return await _db.SaveChangesAsync();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                return 0;
+            }
+        }
+
         public async Task<IEnumerable<Member>> GetAllMembersAsync(CancellationToken ct = default)
         =>  await _db.Members.ToListAsync(ct);
 

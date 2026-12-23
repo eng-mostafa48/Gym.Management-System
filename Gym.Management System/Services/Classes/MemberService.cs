@@ -1,7 +1,9 @@
 ﻿using AutoMapper;
+using Gym.Management_System.Entities;
 using Gym.Management_System.Repositories.Members;
 using Gym.Management_System.Services.Interfaces;
 using Gym.Management_System.ViewModels.MemberViewModels;
+using System.Reflection.Metadata.Ecma335;
 
 namespace Gym.Management_System.Services.Classes
 {
@@ -15,6 +17,23 @@ namespace Gym.Management_System.Services.Classes
             _memberRepo = memberRepo;
             _mapper = mapper;
         }
+
+        public async Task<bool> CreateMemberAsync(CreateMemberViewModel model, CancellationToken ct = default)
+        {
+            var IsOld = model.DateOfBirth <= DateOnly.FromDateTime(DateTime.UtcNow).AddYears(-16);
+            if (!IsOld)
+                return false;
+
+            var emailExist = await _memberRepo.AnyAsync(m => m.Email == model.Email, ct);
+            var phoneExist = await _memberRepo.AnyAsync(m => m.Phone == model.Phone, ct);
+
+            if (emailExist && phoneExist)
+                return false;
+
+            var member = _mapper.Map<Member>(model);
+            return await _memberRepo.CreateAsync(member, ct) > 0;
+        }
+
         public async Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken ct = default)
         {
             var Members =await _memberRepo.GetAllMembersAsync(ct);

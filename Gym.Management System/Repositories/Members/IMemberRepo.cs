@@ -1,4 +1,5 @@
 ﻿using Gym.Management_System.Entities;
+using System.Linq.Expressions;
 
 namespace Gym.Management_System.Repositories.Members
 {
@@ -7,5 +8,9 @@ namespace Gym.Management_System.Repositories.Members
         Task<IEnumerable<Member>> GetAllMembersAsync(CancellationToken ct = default);
 
         Task<Member?> GetMemberByIdWithCurrentOrUpcomingMembershipAsync(int id,  CancellationToken ct = default);
+
+        Task<bool> AnyAsync(Expression<Func<Member,bool>> predicate, CancellationToken ct = default);
+
+        Task<int> CreateAsync(Member member, CancellationToken ct = default);
     }
 }

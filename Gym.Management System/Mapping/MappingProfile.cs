@@ -1,7 +1,9 @@
 ﻿using AutoMapper;
 using Gym.Management_System.Entities;
+using Gym.Management_System.Entities.Enums;
 using Gym.Management_System.ViewModels.MemberViewModels;
 using Gym.Management_System.ViewModels.PlanViewModels;
+using Microsoft.AspNetCore.Mvc;
 
 namespace Gym.Management_System.Mapping
 {
@@ -27,6 +29,16 @@ namespace Gym.Management_System.Mapping
 
             CreateMap<Plan, PlanViewModel>();
             CreateMap<Plan, updatePlanViewModel>();
+
+            CreateMap<CreateMemberViewModel, Member>()
+                .ForMember(dest => dest.Address, opt => opt.MapFrom(src => new Address()
+                {
+                    BuildingNumber = Convert.ToInt32(src.BuildingNumber),
+                    City = src.City,
+                    Street = src.Street
+                }));
+                
+              
 
         }
     }
