@@ -31,17 +31,27 @@ namespace Gym.Management_System.Mapping
             CreateMap<Plan, updatePlanViewModel>();
 
             CreateMap<CreateMemberViewModel, Member>()
-                .ForMember(dest => dest.Address, opt => opt.MapFrom(src => new Address()
-                {
-                    BuildingNumber = Convert.ToInt32(src.BuildingNumber),
-                    City = src.City,
-                    Street = src.Street
-                }));
+                 .AfterMap((src, dest) =>
+                 {
+                     dest.Address.BuildingNumber = src.BuildingNumber;
+                     dest.Address.Street = src.Street;
+                     dest.Address.City = src.City;
+                     dest.UpdatedAt = DateTime.Now;
+                 });
 
             CreateMap<Member, updateMemberViewModel>()
               .ForMember(dest => dest.BuildingNumber, opt => opt.MapFrom(src => src.Address.BuildingNumber))
               .ForMember(dest => dest.Street, opt => opt.MapFrom(src => src.Address.Street))
               .ForMember(dest => dest.City, opt => opt.MapFrom(src => src.Address.City));
+
+            CreateMap<updateMemberViewModel, Member>()
+                .AfterMap((src, dest) =>
+                {
+                    dest.Address.BuildingNumber= src.BuildingNumber;
+                    dest.Address.Street= src.Street;
+                    dest.Address.City = src.City;
+                    dest.UpdatedAt = DateTime.Now;
+                });
 
         }
     }

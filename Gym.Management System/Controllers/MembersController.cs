@@ -75,5 +75,28 @@ namespace Gym.Management_System.Controllers
             return View(member);
         }
 
+        [HttpPost]
+        public async Task<IActionResult> Edit([FromRoute] int id, updateMemberViewModel model, CancellationToken ct)
+        {
+            if (id <= 0)
+            {
+                TempData["ErrorMessage"] = "No Members With this Id";
+                return RedirectToAction(nameof(Index));
+            }
+
+           if(!ModelState.IsValid)
+                return View(model);
+
+           var res = await _memberService.UpdateMemberAsync(id , model, ct);
+            if(!res)
+            {
+                ModelState.AddModelError("", "Email and Phone Must be Unique");
+                return View(model);
+            }
+
+            TempData["SuccessMessage"] = "Member Updated Successfully";
+            return RedirectToAction(nameof(Index));
+        }
+
     }
 }

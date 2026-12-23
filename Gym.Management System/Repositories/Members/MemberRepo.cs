@@ -4,6 +4,7 @@ using Gym.Management_System.ViewModels.MemberViewModels;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Query.Internal;
 using System.Linq.Expressions;
+using System.Threading.Tasks;
 
 namespace Gym.Management_System.Repositories.Members
 {
@@ -25,16 +26,7 @@ namespace Gym.Management_System.Repositories.Members
         public async Task<int> CreateAsync(Member member, CancellationToken ct = default)
         {
              _db.Members.Add(member);
-
-            try
-            {
-                return await _db.SaveChangesAsync();
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine(ex);
-                return 0;
-            }
+            return await _SaveChangesAsync();
         }
 
         public async Task<Member?> FirstOrDefaultAsync(Expression<Func<Member, bool>> expression, bool Tracked = false, CancellationToken ct = default)
@@ -58,5 +50,23 @@ namespace Gym.Management_System.Repositories.Members
             .Take(1))
             .ThenInclude(ms=>ms.Plan)
             .FirstOrDefaultAsync(m=>m.Id == id);
+
+        public async Task<int> UpdateAsync(CancellationToken ct = default)
+        {
+            return await _SaveChangesAsync();
+        }
+
+        private async Task<int> _SaveChangesAsync()
+        {
+            try
+            {
+                return await _db.SaveChangesAsync();
+            }
+            catch (DbUpdateException ex)
+            {
+                Console.WriteLine(ex);
+                return 0;
+            }
+        }
     }
 }
