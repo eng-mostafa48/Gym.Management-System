@@ -3,6 +3,7 @@ using Gym.Management_System.Entities;
 using Gym.Management_System.Entities.Enums;
 using Gym.Management_System.ViewModels.MemberViewModels;
 using Gym.Management_System.ViewModels.PlanViewModels;
+using Gym.Management_System.ViewModels.TrainerViewModel;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Gym.Management_System.Mapping
@@ -51,6 +52,14 @@ namespace Gym.Management_System.Mapping
                     dest.Address.City = src.City;
                     dest.UpdatedAt = DateTime.Now;
                 });
+
+            CreateMap<Trainer, TrainerViewModel>()
+                .ForMember(dest => dest.Specialties, opt => opt.MapFrom(src => src.Specialties.ToString()));
+
+            CreateMap<Trainer, TrainerDetailsViewModel>()
+                .ForMember(dest => dest.Gender, opt => opt.MapFrom(src => src.Gender.ToString()))
+                .ForMember(dest => dest.DateOfBirth, opt => opt.MapFrom(src => src.DOB.ToShortDateString()))
+                .ForMember(dest => dest.HireDate, opt => opt.MapFrom(src => src.HireDate.ToShortDateString()));
 
         }
     }
