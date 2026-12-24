@@ -1,6 +1,7 @@
 ﻿using Gym.Management_System.Services.Interfaces;
 using Gym.Management_System.ViewModels.MemberViewModels;
 using Microsoft.AspNetCore.Mvc;
+using System.Threading.Tasks;
 
 namespace Gym.Management_System.Controllers
 {
@@ -98,5 +99,46 @@ namespace Gym.Management_System.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [HttpGet]
+        public async Task<IActionResult> Delete([FromRoute]int id, CancellationToken ct)
+        {
+            if (id <= 0)
+            {
+                TempData["ErrorMessage"] = "Invalid Id";
+                return RedirectToAction(nameof(Index));
+            }
+
+            var member = await _memberService.GetMemberDetailsAsync(id, ct);
+            if(member == null)
+            {
+                
+                TempData["ErrorMessage"] = "Member Not Found";
+                return RedirectToAction(nameof(Index));
+            }
+
+            return View(member);
+        }
+
+        [HttpPost]
+        [ActionName("Delete")]
+
+        public async Task<IActionResult> DeleteConfirm([FromRoute] int id, CancellationToken ct)
+        {
+            if (id <= 0)
+            {
+                TempData["ErrorMessage"] = "Invalid Id";
+                return RedirectToAction(nameof(Index));
+            }
+
+            var Res = await _memberService.DeleteMemberAsync(id, ct);
+            if(!Res)
+            {
+                TempData["ErrorMessage"] = "Can not Delete this Member";
+                return RedirectToAction(nameof(Index));
+            }
+
+            TempData["SuccessMessage"] = "Member Deleted Successfully";
+            return RedirectToAction(nameof(Index));
+        }
     }
 }

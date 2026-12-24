@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Gym.Management_System.Entities;
 using Gym.Management_System.Repositories.Members;
+using Gym.Management_System.Repositories.Memberships;
 using Gym.Management_System.Services.Interfaces;
 using Gym.Management_System.ViewModels.MemberViewModels;
 using System.Reflection.Metadata.Ecma335;
@@ -11,11 +12,13 @@ namespace Gym.Management_System.Services.Classes
     {
         private readonly IMemberRepo _memberRepo;
         private readonly IMapper _mapper;
+        private readonly IMembershipRepo _membershipRepo;
 
-        public MemberService(IMemberRepo memberRepo, IMapper mapper)
+        public MemberService(IMemberRepo memberRepo, IMapper mapper, IMembershipRepo membershipRepo)
         {
             _memberRepo = memberRepo;
             _mapper = mapper;
+            _membershipRepo = membershipRepo;
         }
 
         public async Task<bool> CreateMemberAsync(CreateMemberViewModel model, CancellationToken ct = default)
@@ -32,6 +35,18 @@ namespace Gym.Management_System.Services.Classes
 
             var member = _mapper.Map<Member>(model);
             return await _memberRepo.CreateAsync(member, ct) > 0;
+        }
+
+        public async Task<bool> DeleteMemberAsync(int id, CancellationToken ct = default)
+        {
+            var hasActiveMembership = await _membershipRepo.AnyAsync(ms=>ms.MemberId == id && ms.EndDate >  DateTime.UtcNow, ct);
+            if(hasActiveMembership) return false;
+
+            var member = await _memberRepo.FirstOrDefaultAsync(m => m.Id == id, true , ct);
+            if(member == null) return false;
+
+            return await _memberRepo.DeleteAsync(member, ct) > 0;
+
         }
 
         public async Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken ct = default)

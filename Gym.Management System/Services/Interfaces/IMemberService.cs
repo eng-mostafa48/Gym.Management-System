@@ -14,5 +14,7 @@ namespace Gym.Management_System.Services.Interfaces
         Task<updateMemberViewModel?> GetMemberToUpdate(int id, CancellationToken ct = default);
 
         Task<bool> UpdateMemberAsync(int id,  updateMemberViewModel model, CancellationToken ct = default);
+
+        Task<bool> DeleteMemberAsync(int id, CancellationToken ct = default);
     }
 }
