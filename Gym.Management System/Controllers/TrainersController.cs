@@ -1,4 +1,7 @@
-﻿using Gym.Management_System.Services.Interfaces;
+﻿using Gym.Management_System.Services.Classes;
+using Gym.Management_System.Services.Interfaces;
+using Gym.Management_System.ViewModels.MemberViewModels;
+using Gym.Management_System.ViewModels.TrainerViewModel;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 
@@ -29,6 +32,30 @@ namespace Gym.Management_System.Controllers
             }
 
             return View(trainer);
+        }
+
+        [HttpGet]
+        public IActionResult Create()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Create(CreateTrainerViewModel model, CancellationToken ct)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+
+            var res = await _trainerService.CreateTrainerAsync(model, ct);
+
+            if (!res)
+            {
+                ModelState.AddModelError("", "Email Or Phone Or Date Of Birth Invalid");
+                return View(model);
+            }
+
+            TempData["SuccessMessage"] = "Trainer Created";
+            return RedirectToAction(nameof(Index));
         }
     }
 }
