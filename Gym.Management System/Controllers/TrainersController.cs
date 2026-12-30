@@ -86,5 +86,30 @@ namespace Gym.Management_System.Controllers
             TempData["SuccessMessage"] = "Trainer Updated Successfully";
             return RedirectToAction(nameof(Index));
         }
+
+        [HttpGet]
+        public async Task<IActionResult> Delete([FromRoute] int id, CancellationToken ct)
+        {
+            var Trainer = await _trainerService.GetTrainerDetailsAsync(id, ct);
+            if (Trainer == null)
+            {
+                TempData["ErrorMessage"] = "Trainer Not Found";
+                return RedirectToAction(nameof(Index));
+            }
+
+            return View(Trainer);
+        }
+        [HttpPost]
+        [ActionName("Delete")]
+        public async Task<IActionResult> DeleteConfirm([FromRoute] int id,  CancellationToken ct)
+        {
+            var Res = await _trainerService.DeleteAsync(id, ct);
+            if (!Res)
+                TempData["ErrorMessage"] = "Trainer Cant't be Deleted";
+            else
+                TempData["SuccessMessage"] = "Trainer Deleted Successfully";
+
+            return RedirectToAction(nameof(Index));
+        }
     }
 }

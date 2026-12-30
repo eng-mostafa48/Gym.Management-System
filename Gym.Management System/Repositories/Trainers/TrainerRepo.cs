@@ -52,5 +52,19 @@ namespace Gym.Management_System.Repositories.Trainers
             return await _context.Trainers.AsNoTracking().FirstOrDefaultAsync(expression, ct);
 
         }
+
+        public async Task<int> DeleteAsync(Trainer trainer, CancellationToken ct = default)
+        {
+            _context.Trainers.Remove(trainer);
+            try
+            {
+                return await _context.SaveChangesAsync(ct);
+            }
+            catch (DbUpdateException ex)
+            {
+                Console.WriteLine($"Could not update {ex.Message}");
+                return 0;
+            }
+        }
     }
 }

@@ -1,12 +1,13 @@
 ﻿using AutoMapper;
 using Gym.Management_System.Entities;
+using Gym.Management_System.Repositories.Sessions;
 using Gym.Management_System.Repositories.Trainers;
 using Gym.Management_System.Services.Interfaces;
 using Gym.Management_System.ViewModels.TrainerViewModel;
 
 namespace Gym.Management_System.Services.Classes
 {
-    public class TrainerService(ITrainerRepo _trainerRepo, IMapper _mapper) : ITrainerService
+    public class TrainerService(ITrainerRepo _trainerRepo, ISessionRepo _sessionRepo,IMapper _mapper) : ITrainerService
     {
         public async Task<bool> CreateTrainerAsync(CreateTrainerViewModel model, CancellationToken cancellationToken = default)
         {
@@ -22,6 +23,17 @@ namespace Gym.Management_System.Services.Classes
 
             var member = _mapper.Map<Trainer>(model);
             return await _trainerRepo.CreateAsync(member, cancellationToken) > 0;
+        }
+
+        public async Task<bool> DeleteAsync(int id, CancellationToken ct = default)
+        {
+           var HasSessions = await _sessionRepo.AnyAsync(s=>s.TrainerId == id, ct);
+            if(HasSessions) return false;
+
+            var trainer = await _trainerRepo.FirstOrDefaultAsync(m => m.Id == id, true, ct);
+            if (trainer == null) return false;
+
+            return await _trainerRepo.DeleteAsync(trainer, ct) > 0;
         }
 
         public async Task<IEnumerable<TrainerViewModel>> GetAllTrainersAsync(CancellationToken cancellationToken = default)
