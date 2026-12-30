@@ -37,7 +37,7 @@ namespace Gym.Management_System.Controllers
         [HttpGet]
         public IActionResult Create()
         {
-            return View();
+           return View();
         }
 
         [HttpPost]

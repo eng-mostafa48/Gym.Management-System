@@ -66,12 +66,9 @@
             <div class="field full">
                 <label asp-for="Specialty"></label>
 
-                <select asp-for="Specialty" class="input-r">
+                <select asp-for="Specialty" asp-items="Html.GetEnumSelectList<Specialties>()" class="input-r">
                     <option value="0">Choose a specialty</option>
-                    <option value="@Specialties.GeneralFitness">General Fitness</option>
-                    <option value="@Specialties.Yoga">Yoga</option>
-                    <option value="@Specialties.CrossFit">CrossFit</option>
-                    <option value="@Specialties.Boxing">Boxing</option>
+                    
                 </select>
 
                 <span asp-validation-for="Specialty" class="field-error"></span>
