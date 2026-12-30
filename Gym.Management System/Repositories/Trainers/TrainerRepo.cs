@@ -31,5 +31,26 @@ namespace Gym.Management_System.Repositories.Trainers
                 return 0;
             }
         }
+
+        public async Task<int> UpdateAsync(CancellationToken ct = default)
+        {
+            try
+            {
+                return await _context.SaveChangesAsync(ct);
+            }
+            catch(DbUpdateException ex)
+            {
+                Console.WriteLine($"Could not update {ex.Message}");
+                return 0;
+            }
+        }
+        public async Task<Trainer?> FirstOrDefaultAsync(Expression<Func<Trainer, bool>> expression, bool Tracked = false, CancellationToken ct = default)
+        {
+            if (Tracked)
+                return await _context.Trainers.FirstOrDefaultAsync(expression, ct);
+
+            return await _context.Trainers.AsNoTracking().FirstOrDefaultAsync(expression, ct);
+
+        }
     }
 }

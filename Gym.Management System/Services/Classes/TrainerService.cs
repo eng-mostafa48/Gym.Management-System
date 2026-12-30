@@ -42,5 +42,34 @@ namespace Gym.Management_System.Services.Classes
 
             return model;
         }
+
+        public async Task<TrainerToUpdateViewModel?> GetTrainerToUpdate(int id, CancellationToken cancellationToken = default)
+        {
+            var trainer = await _trainerRepo.FirstOrDefaultAsync(t => t.Id == id, Tracked: true, cancellationToken);
+            return trainer is null ? null : _mapper.Map<TrainerToUpdateViewModel>(trainer);
+        }
+
+        public async Task<bool> UpdateTrainerAsync(int id, TrainerToUpdateViewModel model, CancellationToken cancellationToken = default)
+        {
+            var EmailExist = await _trainerRepo.AnyAsync(t => t.Email == model.Email && t.Id != id);
+            if(EmailExist) return false;
+
+            var PhoneExist = await _trainerRepo.AnyAsync(t => t.Phone == model.Phone && t.Id != id);
+            if (PhoneExist) return false;
+
+            var trainer = await _trainerRepo.FirstOrDefaultAsync(t => t.Id == id, Tracked: true, cancellationToken);
+            if(trainer == null) return false;
+
+            trainer.Email = model.Email;
+            trainer.Phone = model.Phone;
+            trainer.Specialties = model.Specialties;
+            trainer.Address.BuildingNumber = model.BuildingNumber;
+            trainer.Address.Street = model.Street;
+            trainer.Address.City = model.City;
+            trainer.UpdatedAt = DateTime.UtcNow;
+
+            return await _trainerRepo.UpdateAsync(cancellationToken) > 0;
+
+        }
     }
 }

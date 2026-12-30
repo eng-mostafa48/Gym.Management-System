@@ -57,5 +57,34 @@ namespace Gym.Management_System.Controllers
             TempData["SuccessMessage"] = "Trainer Created";
             return RedirectToAction(nameof(Index));
         }
+
+        [HttpGet]
+        public async Task<IActionResult> Edit([FromRoute]int id, CancellationToken ct)
+        {
+            var Trainer = await _trainerService.GetTrainerToUpdate(id, ct);
+            if (Trainer == null)
+            {
+                TempData["ErrorMessage"] = "Trainer Not Found";
+                return RedirectToAction(nameof(Index));
+            }
+
+            return View(Trainer);
+        }
+        [HttpPost]
+        public async Task<IActionResult> Edit([FromRoute] int id, TrainerToUpdateViewModel model, CancellationToken ct)
+        {
+            if(!ModelState.IsValid)
+                return View(model);
+
+            var Res = await _trainerService.UpdateTrainerAsync(id, model, ct);
+            if (!Res)
+            {
+                ModelState.AddModelError("", "Trainer Failed To Update");
+                return View(model);
+            }
+           
+            TempData["SuccessMessage"] = "Trainer Updated Successfully";
+            return RedirectToAction(nameof(Index));
+        }
     }
 }

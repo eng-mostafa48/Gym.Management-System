@@ -70,6 +70,12 @@ namespace Gym.Management_System.Mapping
                     BuildingNumber = src.BuildingNumber
                 }))
                 .ForMember(dest => dest.Specialties, opt => opt.MapFrom(src => src.Specialty));
+
+            CreateMap<Trainer, TrainerToUpdateViewModel>()
+                .ForMember(dest => dest.BuildingNumber, opt => opt.MapFrom(src => src.Address.BuildingNumber))
+                .ForMember(dest => dest.Street, opt => opt.MapFrom(src => src.Address.Street))
+                .ForMember(dest => dest.City, opt => opt.MapFrom(src => src.Address.City));
+
         }
     }
 }

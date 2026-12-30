@@ -9,5 +9,8 @@ namespace Gym.Management_System.Repositories.Trainers
         Task<Trainer?> GetTrainerById(int id, CancellationToken ct = default);
         Task<bool> AnyAsync(Expression<Func<Trainer, bool>> predicate, CancellationToken ct = default);
         Task<int> CreateAsync(Trainer member, CancellationToken ct = default);
+        Task<int> UpdateAsync(CancellationToken ct =  default);
+        Task<Trainer?> FirstOrDefaultAsync(Expression<Func<Trainer, bool>> expression, bool Tracked = false, CancellationToken ct = default);
+        
     }
 }
