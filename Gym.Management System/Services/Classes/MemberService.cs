@@ -51,7 +51,7 @@ namespace Gym.Management_System.Services.Classes
 
         public async Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken ct = default)
         {
-            var Members =await _memberRepo.GetAllMembersAsync(ct);
+            var Members =await _memberRepo.GetAllAsync(ct);
             var MembersViewModel = _mapper.Map<IEnumerable<MemberViewModel>>(Members);
 
             return MembersViewModel;

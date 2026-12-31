@@ -1,13 +1,13 @@
 ﻿using AutoMapper;
 using Gym.Management_System.Entities;
+using Gym.Management_System.Repositories.Generic;
 using Gym.Management_System.Repositories.Sessions;
-using Gym.Management_System.Repositories.Trainers;
 using Gym.Management_System.Services.Interfaces;
 using Gym.Management_System.ViewModels.TrainerViewModel;
 
 namespace Gym.Management_System.Services.Classes
 {
-    public class TrainerService(ITrainerRepo _trainerRepo, ISessionRepo _sessionRepo,IMapper _mapper) : ITrainerService
+    public class TrainerService(IGenericRepo<Trainer> _trainerRepo, ISessionRepo _sessionRepo,IMapper _mapper) : ITrainerService
     {
         public async Task<bool> CreateTrainerAsync(CreateTrainerViewModel model, CancellationToken cancellationToken = default)
         {
@@ -38,7 +38,7 @@ namespace Gym.Management_System.Services.Classes
 
         public async Task<IEnumerable<TrainerViewModel>> GetAllTrainersAsync(CancellationToken cancellationToken = default)
         {
-            var members = await _trainerRepo.GetAllTrainersAsync(cancellationToken);
+            var members = await _trainerRepo.GetAllAsync(cancellationToken);
             var membersViewModel = _mapper.Map<IEnumerable<TrainerViewModel>>(members);
 
             return membersViewModel;
@@ -46,7 +46,7 @@ namespace Gym.Management_System.Services.Classes
 
         public async Task<TrainerDetailsViewModel?> GetTrainerDetailsAsync(int id, CancellationToken cancellationToken = default)
         {
-            var trainer = await _trainerRepo.GetTrainerById(id, cancellationToken);
+            var trainer = await _trainerRepo.FirstOrDefaultAsync(t=>t.Id==id, ct: cancellationToken);
 
             if(trainer == null) return null;
 
@@ -63,10 +63,10 @@ namespace Gym.Management_System.Services.Classes
 
         public async Task<bool> UpdateTrainerAsync(int id, TrainerToUpdateViewModel model, CancellationToken cancellationToken = default)
         {
-            var EmailExist = await _trainerRepo.AnyAsync(t => t.Email == model.Email && t.Id != id);
+            var EmailExist = await _trainerRepo.AnyAsync(t => t.Email == model.Email && t.Id != id, cancellationToken);
             if(EmailExist) return false;
 
-            var PhoneExist = await _trainerRepo.AnyAsync(t => t.Phone == model.Phone && t.Id != id);
+            var PhoneExist = await _trainerRepo.AnyAsync(t => t.Phone == model.Phone && t.Id != id, cancellationToken);
             if (PhoneExist) return false;
 
             var trainer = await _trainerRepo.FirstOrDefaultAsync(t => t.Id == id, Tracked: true, cancellationToken);

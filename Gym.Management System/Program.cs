@@ -1,10 +1,10 @@
 using Gym.Management_System.Contexts;
 using Gym.Management_System.Mapping;
+using Gym.Management_System.Repositories.Generic;
 using Gym.Management_System.Repositories.Members;
 using Gym.Management_System.Repositories.Memberships;
 using Gym.Management_System.Repositories.Plans;
 using Gym.Management_System.Repositories.Sessions;
-using Gym.Management_System.Repositories.Trainers;
 using Gym.Management_System.Services.Classes;
 using Gym.Management_System.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
@@ -31,10 +31,10 @@ namespace Gym.Management_System
             builder.Services.AddScoped<IMemberRepo, MemberRepo>();
             builder.Services.AddScoped<IMemberService, MemberService>();
 
-            builder.Services.AddScoped<ITrainerRepo, TrainerRepo>();
             builder.Services.AddScoped<ITrainerService, TrainerService>();
-
             builder.Services.AddScoped<ISessionRepo, SessionRepo>();
+
+            builder.Services.AddScoped(typeof(IGenericRepo<>), typeof(GenericRepo<>));
 
             builder.Services.AddAutoMapper(opt => opt.AddProfile(new MappingProfile()));
 
